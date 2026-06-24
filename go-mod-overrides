@@ -1,0 +1,17 @@
+# go-mod-overrides
+#
+# Tracks go.mod overrides applied on top of the upstream cri-tools module to
+# keep this image CVE-free, even when upstream has not yet bumped the affected
+# dependency. Each non-comment line is passed verbatim to `go mod edit` at build
+# time by scripts/go-mod-overrides.sh. Reference a CVE/advisory per entry so we
+# know when it can be dropped (i.e. once upstream catches up).
+#
+# Supported (anything `go mod edit` accepts), e.g.:
+#   -replace <old>[=<new>][@<version>]
+#   -require <path>@<version>
+#   -exclude <path>@<version>
+#   -dropreplace <path>[@<version>]
+
+# CVE-2024-41110 — moby/docker AuthZ bypass. Drop once upstream cri-tools pins
+# github.com/docker/docker >= v27.1.1.
+-replace github.com/docker/docker=github.com/docker/docker@v27.1.1+incompatible
